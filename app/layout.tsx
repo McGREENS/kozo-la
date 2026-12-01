@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import ImageProtection from "./components/ImageProtection";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 const BASE_URL = "https://www.kozousa.com";
@@ -89,6 +90,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-T016M62XNR"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-T016M62XNR');
+          `}
+        </Script>
+      </head>
       <body className={`${optima.variable} antialiased`}>
         <ImageProtection />
         {children}
