@@ -39,7 +39,7 @@ export default function EmbarSignupsPage() {
   }
 
   async function handleLogout() {
-    await fetch("/api/admin/auth/logout", { method: "POST" });
+    await fetch("/api/auth/logout", { method: "POST" });
     router.push("/admin/login");
   }
 
