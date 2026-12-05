@@ -1,12 +1,15 @@
 import { createClient } from "@libsql/client";
 import bcrypt from "bcryptjs";
+import dotenv from "dotenv";
 
-const dbUrl = process.env.TURSO_DATABASE_URL;
-const authToken = process.env.TURSO_AUTH_TOKEN;
+dotenv.config({ path: ".env.local" });
+
+const dbUrl = process.env.TURSO_DB_URL;
+const authToken = process.env.TURSO_DB_TOKEN;
 
 if (!dbUrl || !authToken) {
   console.error(
-    "Error: TURSO_DATABASE_URL and TURSO_AUTH_TOKEN must be set in .env.local"
+    "Error: TURSO_DB_URL and TURSO_DB_TOKEN must be set in .env.local"
   );
   process.exit(1);
 }
