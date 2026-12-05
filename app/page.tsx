@@ -138,7 +138,7 @@ export default function Home() {
               An unforgettable dining Experience
             </h2>
             <p className="kozo-intro__copy">
-              Kōzo began in Accra with a menu inspired by the flavours of Africa. 
+              Kōzo began in Accra with a menu inspired by the flavors of Africa. 
               Today, our Afro-Asian kitchen has a home on West Hollywood’s Sunset Strip. 
             </p>
             <p className="kozo-intro__copy mt-5">

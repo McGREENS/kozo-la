@@ -54,7 +54,7 @@ export default function EventsSection() {
               className="text-[12px] tracking-[0.22em] uppercase mb-4"
               style={{ color: "#b89a5a" }}
             >
-              Private Events &amp; Venue Hire
+              Private Events &amp; Buyouts
             </p>
             <h2
               id="kozo-events-heading"
@@ -116,7 +116,7 @@ export default function EventsSection() {
               onMouseEnter={(e) => (e.currentTarget.style.background = "#F0C2B2")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "#F2E4B1")}
             >
-              Enquire About an Event
+              Inquire About an Event
             </button>
           </div>
         </div>

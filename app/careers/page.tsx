@@ -85,7 +85,7 @@ export default function CareersPage() {
 
               <p className="careers-cv-note">
                 If you are passionate about hospitality, ambitious about progression
-                and want to be a part of a winning team, please submit your CV.
+                and want to be a part of a winning team, please submit your résumé.
               </p>
 
               <div className="careers-file-row">

@@ -34,7 +34,7 @@ export default function MenuSection() {
                 At Kōzo, African ingredients meet Asian techniques. We take a
                 farm-to-table approach, letting what&apos;s in season from local
                 farms guide what we cook. You&apos;ll find the warmth of suya,
-                the heat of Akabanga chilli oil and the smoke of the robata
+                the heat of Akabanga chili oil and the smoke of the robata
                 alongside sushi and sashimi.
               </p>
               
@@ -127,8 +127,7 @@ export default function MenuSection() {
             style={{ color: "rgba(0,0,0,0.72)" }}
           >
             Embār is Kōzo LA&apos;s intimate cocktail bar on the Sunset Strip.
-            House-made ferments and tonics bring out the flavours of African
-            spices and botanicals, while a high-fidelity sound system gives the
+            House-made ferments and tonics bring out the flavors of African spices and botanicals, while a high-fidelity sound system gives the
             music as much presence as the drinks.
           </p>
           
