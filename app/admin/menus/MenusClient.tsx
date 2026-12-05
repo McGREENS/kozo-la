@@ -74,6 +74,11 @@ export default function MenusClient({ menus: initial }: { menus: Menu[] }) {
     setSuccess(null);
   }
 
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "https://www.kozousa.com/";
+  }
+
   return (
     <div className="min-h-screen" style={{ background: "#05060c" }}>
       <header
@@ -89,12 +94,10 @@ export default function MenusClient({ menus: initial }: { menus: Menu[] }) {
             <span style={{ color: "#F2E4B1" }}>Menus</span>
           </nav>
         </div>
-        <form action="/api/auth/logout" method="POST">
-          <button type="submit" className="text-[11px] tracking-[0.14em] uppercase px-4 py-2 rounded-[3px]"
-            style={{ border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.6)" }}>
-            Sign out
-          </button>
-        </form>
+        <button onClick={handleLogout} className="text-[11px] tracking-[0.14em] uppercase px-4 py-2 rounded-[3px]"
+          style={{ border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.6)" }}>
+          Sign out
+        </button>
       </header>
 
       <main className="px-10 py-12 max-w-[680px]">

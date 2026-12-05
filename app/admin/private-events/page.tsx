@@ -80,7 +80,7 @@ export default function PrivateEventsPage() {
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/admin/login");
+    window.location.href = "https://www.kozousa.com/";
   }
 
   function exportToExcel() {

@@ -3,5 +3,5 @@ import { deleteSession } from "@/app/lib/session";
 
 export async function POST() {
   await deleteSession();
-  return NextResponse.redirect("https://www.kozousa.com/");
+  return NextResponse.json({ ok: true });
 }
