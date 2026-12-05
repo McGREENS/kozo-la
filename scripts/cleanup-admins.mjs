@@ -19,6 +19,28 @@ async function cleanupAdmins() {
       console.log(`  - ${row.email} (${row.name})`);
     });
 
+    // Get IDs of admins to delete
+    const toDelete = await db.execute({
+      sql: "SELECT id FROM admins WHERE email != ?",
+      args: ["laurierhab@gmail.com"],
+    });
+
+    if (toDelete.rows.length === 0) {
+      console.log("\n✅ No admins to delete. Only laurierhab@gmail.com exists.\n");
+      return;
+    }
+
+    const idsToDelete = toDelete.rows.map(row => row.id);
+    console.log(`\nDeleting ${idsToDelete.length} admin(s) and their related data...`);
+
+    // Delete related OTP records first
+    for (const id of idsToDelete) {
+      await db.execute({
+        sql: "DELETE FROM login_otps WHERE admin_id = ?",
+        args: [id],
+      });
+    }
+
     // Delete all except laurierhab@gmail.com
     await db.execute({
       sql: "DELETE FROM admins WHERE email != ?",

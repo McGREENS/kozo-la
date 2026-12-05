@@ -1,18 +1,18 @@
 import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
-  host: "mail.cylacon.com",
-  port: 465,
+  host: process.env.SMTP_HOST,
+  port: parseInt(process.env.SMTP_PORT || "465"),
   secure: true, // SSL
   auth: {
-    user: "development@cylacon.com",
-    pass: "7CJ9YsfWD3uhC8G",
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
   },
 });
 
 export async function sendOTPEmail(email: string, otp: string, name: string) {
   const mailOptions = {
-    from: '"Kōzo Admin" <development@cylacon.com>',
+    from: `"Kōzo Admin" <${process.env.SMTP_USER}>`,
     to: email,
     subject: "Your Kōzo Admin Login Code",
     html: `
